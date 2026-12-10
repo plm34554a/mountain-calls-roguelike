@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — the ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0b111c; color: #e8eef7;
+    font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+  #app { width: 1280px; height: 800px; margin: 0 auto; padding: 10px 16px 6px; overflow: hidden; }
+  header { display: flex; align-items: baseline; gap: 18px; }
+  .title { font-size: 30px; font-weight: 800; letter-spacing: 2px; color: #ffd97a; }
+  .subtitle { font-size: 16px; color: #9fb4cc; }
+  .phase-return { color: #ff9d6b; font-weight: 700; }
+  .phase-out { color: #8fd0a8; font-weight: 700; }
+  .banner { margin: 6px 0 2px; padding: 6px 12px; background: #4a1f14; border: 2px solid #ff9d6b;
+    color: #ffd9c4; font-size: 19px; font-weight: 800; letter-spacing: 1px; text-align: center; }
+  main { display: flex; gap: 14px; margin-top: 8px; }
+  .left { width: 588px; flex: none; }
+  .right { flex: 1; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .mapwrap { background: #0e1726; border: 2px solid #2c425f; padding: 8px 10px; }
+  .map { margin: 0; font-size: 20px; line-height: 1.14; letter-spacing: 1px; white-space: pre; }
+  .map .player { color: #ffffff; background: #b7791f; font-weight: 800; }
+  .map .rock { color: #5d718c; } .map .pine { color: #3f9e63; }
+  .map .ice { color: #8fd8f2; } .map .scree { color: #c2a878; }
+  .map .mist { color: #b48ce0; } .map .chasm { color: #4d7fd6; font-weight: 700; }
+  .map .snow { color: #dfe9f5; } .map .path { color: #7d8ea6; }
+  .map .exit { color: #ffd97a; font-weight: 800; }
+  .map .clue { color: #7ef0c9; font-weight: 800; }
+  .map .quest { color: #ffe14d; font-weight: 800; }
+  .map .supply { color: #ff8fb2; font-weight: 700; }
+  .map .gear { color: #ffb84d; font-weight: 800; }
+  .map .foe { color: #ff6b6b; font-weight: 800; }
+  .map .beast { color: #ffffff; background: #a31621; font-weight: 800; }
+  .map .dark { color: #0e1726; }
+  .panel { background: #141f30; border: 1.5px solid #2c425f; padding: 8px 12px;
+    font-size: 16.5px; line-height: 1.38; }
+  .panel h2 { margin: 0 0 5px; font-size: 19px; letter-spacing: 1px; color: #ffd97a; }
+  .panel .dim { color: #9fb4cc; font-size: 15px; }
+  .panel .clue { color: #b9f2dc; margin-top: 4px; }
+  .panel .carrying { color: #ffe14d; font-weight: 700; margin-top: 4px; }
+  .panel .hp { color: #ff8f8f; } .panel .stam { color: #8fd8f2; }
+  .panel.fight { border-color: #a33b3b; background: #241722; }
+  .panel.fight h2 { color: #ff9d9d; }
+  .panel .intent { color: #ffd9c4; font-weight: 700; font-size: 17.5px; }
+  .panel .opt { margin-top: 3px; }
+  .panel .opt b { color: #ffe14d; }
+  .panel .opt.off { color: #77879c; }
+  .panel .legend { color: #8fa5bf; font-size: 14.5px; margin-top: 5px; }
+  .panel.changed { border-color: #ff9d6b; font-size: 14.8px; line-height: 1.32; }
+  .panel.changed h2 { color: #ff9d6b; font-size: 18px; }
+  .panel.end { font-size: 17.5px; }
+  .panel.end.win { border: 2.5px solid #ffd97a; background: #1d2413; }
+  .panel.end.lose { border: 2.5px solid #a31621; background: #241114; }
+  .panel.end .stats { margin: 8px 0; line-height: 1.55; }
+  .panel.end .restart { color: #ffe14d; font-weight: 700; }
+  .log { margin-top: 9px; font-size: 15.5px; line-height: 1.4; color: #c9d8ec; height: 146px; overflow: hidden; }
+  .log h2 { font-size: 15px; color: #9fb4cc; }
+  footer { margin-top: 8px; font-size: 15px; color: #c9d8ec; line-height: 1.4; }
+  footer .credits { color: #8fa5bf; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
